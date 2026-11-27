@@ -1,0 +1,4 @@
+email,password
+john@example.com,wrongPassword
+john@example.com,anotherWrongPassword
+unknown@example.invalid,wrongPassword
