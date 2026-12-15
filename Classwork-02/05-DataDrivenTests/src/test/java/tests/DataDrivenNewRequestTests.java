@@ -12,9 +12,12 @@ import data.NewRequestData;
 import data.Priority;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import pages.LoginPage;
 import pages.MyRequestsPage;
 import pages.newRequestPage.*;
@@ -75,6 +78,21 @@ public class DataDrivenNewRequestTests extends BaseTest {
                 () -> Assertions.assertEquals(data.title(), myRequestsPage.getLatestRequestTitle()),
                 () -> Assertions.assertEquals("Submitted", myRequestsPage.getLatestRequestStatus())
         );
+    }
+
+    @Test
+    void opensNewRequestByCode() {
+        String title = "Request " + System.currentTimeMillis();
+        submitRequest(NewRequestData.builder().title(title).build());
+
+        String code = myRequestsPage.requestCodeByTitle(title);
+        myRequestsPage.openDetailsByCode(code);
+
+        String displayedRequestId = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//*[@data-testid='cs-request-detail-main']//p[starts-with(normalize-space(), 'Request ID:')]")))
+                .getText().strip();
+
+        Assertions.assertEquals("Request ID: " + code, displayedRequestId);
     }
 
     static Stream<NewRequestData> requestsFromJson() throws IOException {
