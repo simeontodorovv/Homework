@@ -1,40 +1,43 @@
 package pages.newRequestPage;
 
+import components.MuiSelect;
+import components.RadioGroup;
+import components.TextField;
 import data.BasicInfoFromData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.FormPage;
 
 public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
-    private static final By REQUEST_TITLE_FIELD = By.xpath("//*[@name='title']");
-    private static final By DESCRIPTION = By.xpath("//*[@name='description']");
-    private static final By DATE_OF_REQUEST = By.xpath("//*[@name='dateOfRequest']");
-    private static final By CATEGORY_DROPDOWN = By.xpath("//*[@id='mui-component-select-category']");
-    private static final By OPEN_DROPDOWN_LIST = By.cssSelector("ul[role='listbox']");
-    private static final By CATEGORY_ROADS = By.xpath("//li[@data-value='roads-and-infrastructure']");
-    private static final By HIGH_PRIORITY = By.xpath("//span[normalize-space()='High']");
+    private final TextField titleField;
+    private final TextField descriptionField;
+    private final TextField dateField;
+    private final MuiSelect categorySelect;
+    private final RadioGroup priorityGroup;
     private static final By EMERGENCY_BUTTON = By.xpath("//*[@data-testid='cs-new-request-emergency']");
 
     public NewRequestBasicInfoPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
-        this.driver = driver;
-        this.wait = wait;
+        this.titleField = new TextField(driver, "title");
+        this.descriptionField = new TextField(driver, "description");
+        this.dateField = new TextField(driver, "dateOfRequest");
+        this.categorySelect = new MuiSelect(wait, "category");
+        this.priorityGroup = new RadioGroup(wait, "cs-new-request-priority");
     }
 
     public NewRequestBasicInfoPage inputRequestTitle(String title) {
-        driver.findElement(REQUEST_TITLE_FIELD).sendKeys(title);
+        titleField.type(title);
         return this;
     }
 
     public NewRequestBasicInfoPage inputDescription(String description) {
-        driver.findElement(DESCRIPTION).sendKeys(description);
+        descriptionField.type(description);
         return this;
     }
 
     public NewRequestBasicInfoPage inputDate(String date) {
-        driver.findElement(DATE_OF_REQUEST).sendKeys(date);
+        dateField.type(date);
         return this;
     }
     public NewRequestBasicInfoPage clickEmergency() {
@@ -43,18 +46,12 @@ public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
     }
 
     public NewRequestBasicInfoPage selectCategory(String category) {
-        driver.findElement(CATEGORY_DROPDOWN).click();
-        // MUI Select is not a native <select>: the options are <li role="option"> in a popup list.
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//li[@role='option' and normalize-space()='" + category + "']"))).click();
-        // Wait until the dropdown list is closed, otherwise its fading backdrop swallows the next click.
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(OPEN_DROPDOWN_LIST));
+        categorySelect.selectByText(category);
         return this;
     }
 
     public NewRequestBasicInfoPage selectPriority(String priority) {
-        driver.findElement(By.xpath("//div[@data-testid='cs-new-request-priority']//label[.//input[@value='"
-                + priority.toUpperCase() + "']]")).click();
+        priorityGroup.select(priority);
         return this;
     }
 

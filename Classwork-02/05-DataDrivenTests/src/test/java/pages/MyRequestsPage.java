@@ -3,6 +3,7 @@ package pages;
 import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -11,6 +12,8 @@ public class MyRequestsPage extends BasePage {
     private static final By FIRST_ROW_TITLE = By.xpath("(//*[@data-field='title'])[2]");
     private static final By FIRST_ROW_PRIORITY = By.xpath("(//*[@data-field='priority'])[2]");
     private static final By FIRST_ROW_STATUS = By.xpath("(//*[@data-field='status'])[2]");
+    private static final By REQUEST_ROWS = By.cssSelector("[role='row'][data-id]");
+    private static final By CODE_CELL = By.cssSelector("[data-field='code']");
 
     public void waitForLatestRequest(String title) {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(FIRST_ROW_TITLE, title));
@@ -31,4 +34,27 @@ public class MyRequestsPage extends BasePage {
     public MyRequestsPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
+
+    public WebElement row(String code) {
+        return wait.until(d -> d.findElements(REQUEST_ROWS).stream()
+                .filter(row -> row.findElements(CODE_CELL).stream()
+                        .anyMatch(cell -> code.equals(cell.getText().strip())))
+                .findFirst()
+                .orElse(null));
+    }
+
+    public void openDetailsByCode(String code) {
+        row(code).click();
+    }
+
+    public String requestCodeByTitle(String title) {
+        return wait.until(d -> d.findElements(REQUEST_ROWS).stream()
+                .filter(row -> row.findElements(By.cssSelector("[data-field='title']")).stream()
+                        .anyMatch(cell -> title.equals(cell.getText().strip())))
+                .findFirst()
+                .map(row -> row.findElement(CODE_CELL).getText().strip())
+                .filter(code -> !code.isEmpty())
+                .orElse(null));
+    }
+
 }

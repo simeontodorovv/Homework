@@ -7,29 +7,44 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.time.Duration;
+import java.util.Properties;
 
 public abstract class BaseTest {
-    protected static final String BASE_URL = "http://localhost:5173";
-
+    protected static final String BASE_URL = readSetting("baseUrl");
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-    @BeforeEach
-    public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-//        options.addArguments("--headless");
 
-        // Wide enough for the desktop header (narrow windows show the mobile drawer instead).
-        options.addArguments("--window-size=1400,900");
-        driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+
+    private static String readSetting(String key) {
+        Properties config = new Properties();
+
+        try (var input = BaseTest.class.getResourceAsStream("/config.properties")) {
+            config.load(input);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        return System.getProperty(key, config.getProperty(key));
     }
 
-    @AfterEach
-    void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+    @BeforeEach
+    public void setUp() {
+        // boolean headless = Boolean.parseBoolean(readSetting("headless"));
+        int timeout = Integer.parseInt(readSetting("timeout"));
+
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--window-size=1400,900");
+
+//        if (headless) {
+//            options.addArguments("--headless");
+//        }
+
+        driver = new ChromeDriver(options);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
     }
 }
