@@ -81,6 +81,18 @@ public class DataDrivenNewRequestTests extends BaseTest {
     }
 
     @Test
+    void sortsRequestsByCodeAscending() {
+        wait.until(ExpectedConditions.urlContains("/dashboard"));
+        driver.get(BASE_URL + "/citizen/requests");
+        myRequestsPage.sortByCodeAscending();
+
+        List<String> codes = myRequestsPage.getRequestCodes();
+        Assertions.assertTrue(codes.size() >= 2, "Sorting requires at least two requests");
+        Assertions.assertEquals(codes.stream().sorted().toList(), codes,
+                "Request IDs should be in ascending order");
+    }
+
+    @Test
     void opensNewRequestByCode() {
         String title = "Request " + System.currentTimeMillis();
         submitRequest(NewRequestData.builder().title(title).build());

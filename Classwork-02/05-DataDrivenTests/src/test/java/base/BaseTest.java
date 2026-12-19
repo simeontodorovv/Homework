@@ -1,6 +1,5 @@
 package base;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -9,18 +8,16 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.time.Duration;
+import java.util.Map;
 import java.util.Properties;
 
 public abstract class BaseTest {
+
     protected static final String BASE_URL = readSetting("baseUrl");
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-
-
-
-    private static String readSetting(String key) {
+    static String readSetting(String key) {
         Properties config = new Properties();
 
         try (var input = BaseTest.class.getResourceAsStream("/config.properties")) {
@@ -35,16 +32,20 @@ public abstract class BaseTest {
     @BeforeEach
     public void setUp() {
         // boolean headless = Boolean.parseBoolean(readSetting("headless"));
-        int timeout = Integer.parseInt(readSetting("timeout"));
 
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--window-size=1400,900");
+        options.setExperimentalOption("prefs", Map.of(
+                "credentials_enable_service", false,
+                "profile.password_manager_enabled", false,
+                "profile.password_manager_leak_detection", false
+        ));
 
 //        if (headless) {
 //            options.addArguments("--headless");
 //        }
 
         driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
+        wait = Waits.of(driver);
     }
 }

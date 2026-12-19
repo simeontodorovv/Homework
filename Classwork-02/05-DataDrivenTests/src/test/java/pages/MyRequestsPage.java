@@ -1,6 +1,8 @@
 package pages;
 
 import base.BasePage;
+import components.DataGrid;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -31,8 +33,25 @@ public class MyRequestsPage extends BasePage {
         return driver.findElement(FIRST_ROW_STATUS).getText();
     }
 
+    private final DataGrid dataGrid;
+
     public MyRequestsPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
+        dataGrid = new DataGrid(driver, wait);
+    }
+
+    public void waitUntilLoaded() {
+        wait.until(ExpectedConditions.urlContains("/citizen/requests"));
+        dataGrid.waitUntilLoaded();
+    }
+
+    public void sortByCodeAscending() {
+        waitUntilLoaded();
+        dataGrid.sortByCodeAscending();
+    }
+
+    public List<String> getRequestCodes() {
+        return dataGrid.getRequestCodes();
     }
 
     public WebElement row(String code) {
