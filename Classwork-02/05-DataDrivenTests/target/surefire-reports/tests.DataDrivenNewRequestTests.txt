@@ -1,4 +1,31 @@
 -------------------------------------------------------------------------------
 Test set: tests.DataDrivenNewRequestTests
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.75 s -- in tests.DataDrivenNewRequestTests
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 12.61 s <<< FAILURE! -- in tests.DataDrivenNewRequestTests
+tests.DataDrivenNewRequestTests.sortsRequestsByCodeAscending -- Time elapsed: 12.60 s <<< ERROR!
+org.openqa.selenium.NoSuchWindowException: 
+no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=159.0.8154.112)
+Build info: version: '4.51.0', revision: '35c5fab 35c5fab4a58fa5878edb255eb7747b04ca51a015'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6', java.version: '27.0.1.0.3'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [28cb8f17c969b2b931258e3b9d44a85f, findElements {using=css selector, value=[role='row'][data-id]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.112, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /var/folders/vt/_5k937vx46n...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49158}, goog:processID: 85893, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:49158/devtoo..., se:cdpVersion: 159.0.8154.112, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 28cb8f17c969b2b931258e3b9d44a85f
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:169)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:143)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:253)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:217)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:689)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElements(ElementLocation.java:190)
+	at org.openqa.selenium.remote.ElementLocation.findElements(ElementLocation.java:104)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElements(RemoteWebDriver.java:454)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElements(RemoteWebDriver.java:448)
+	at components.DataGrid.getRequestCodes(DataGrid.java:37)
+	at components.DataGrid.sortByCodeAscending(DataGrid.java:70)
+	at pages.MyRequestsPage.sortByCodeAscending(MyRequestsPage.java:50)
+	at tests.DataDrivenNewRequestTests.sortsRequestsByCodeAscending(DataDrivenNewRequestTests.java:87)
+

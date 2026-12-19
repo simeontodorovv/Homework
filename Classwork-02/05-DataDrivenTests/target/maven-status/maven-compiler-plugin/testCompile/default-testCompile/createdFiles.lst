@@ -5,6 +5,7 @@ data/AdditionalDetailsFromData.class
 pages/newRequestPage/NewRequestAdditionalDetailsPage.class
 data/LocationDetailsFromData.class
 pages/FormPage.class
+components/DataGrid.class
 pages/newRequestPage/NewRequestBasicInfoPage.class
 pages/newRequestPage/NewRequestContactInformationPage.class
 tests/DataDrivenNewRequestTests$1.class
@@ -19,6 +20,7 @@ data/ReviewAndSubmitFromData.class
 tests/DataDrivenLoginTests.class
 data/NewRequestData.class
 components/Header.class
+base/Waits.class
 data/NewRequestData$Builder.class
 tests/NewRequestTests.class
 data/LoginFromData.class
